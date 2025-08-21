@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azulão Transportes e Mudanças</title>
+    <!-- Fonte Lato do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Ícones do Font Awesome para redes sociais e serviços -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos personalizados e variáveis de cores */
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f0f4f8; /* Fundo mais claro e suave */
+            color: #4a5568;
+        }
+        /* Definição de cores personalizadas */
+        :root {
+            --primary-blue: #1c529f; /* Um azul mais claro para o tema principal */
+            --secondary-blue: #4299e1; /* Um azul secundário para acentos */
+            --accent-green: #38a169; /* Verde para botões de ação como o WhatsApp */
+        }
+        .bg-primary-blue { background-color: var(--primary-blue); }
+        .text-primary-blue { color: var(--primary-blue); }
+        .bg-secondary-blue { background-color: var(--secondary-blue); }
+        .text-secondary-blue { color: var(--secondary-blue); }
+        .bg-accent-green { background-color: var(--accent-green); }
+        .hover\:bg-darker-blue:hover {
+            background-color: #164081; /* Cor para hover no azul primário */
+        }
+
+        .btn-primary {
+           color: #f0f4f8;;
+        }
+        .btn-secondary {
+            color: #f0f4f8;
+        }
+        .hero-section {
+            background-image: url('https://placehold.co/1200x800/d5f0ff/1f447d?text=Sua+mudan%C3%A7a+come%C3%A7a+aqui');
+            background-size: cover;
+            background-position: center;
+        }
+        .form-input {
+            @apply w-full p-4 rounded-lg border-2 border-gray-200 focus:outline-none focus:border-primary-blue transition-colors;
+        }
+        .modal {
+            @apply fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50;
+        }
+        .modal-content {
+            @apply bg-white p-8 rounded-xl shadow-2xl max-w-lg w-full text-center;
+        }
+        /* Efeito de transição suave para as seções */
+        section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+
+    <!-- Navbar -->
+    <header class="bg-primary-blue shadow-md fixed top-0 w-full z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo ou Título -->
+            <a href="#inicio" class="text-2xl font-bold text-white">Azulão Transportes</a>
+            
+            <!-- Menu de navegação desktop -->
+            <ul class="hidden md:flex space-x-6 text-white font-medium">
+                <li><a href="#inicio" class="hover:text-gray-200 transition-colors">Início</a></li>
+                <li><a href="#servicos" class="hover:text-gray-200 transition-colors">Serviços</a></li>
+                <li><a href="#quem-somos" class="hover:text-gray-200 transition-colors">Quem Somos</a></li>
+                <li><a href="#galeria" class="hover:text-gray-200 transition-colors">Galeria</a></li>
+                <li><a href="#orcamento" class="hover:text-gray-200 transition-colors">Orçamento</a></li>
+                <li><a href="#contato" class="hover:text-gray-200 transition-colors">Contato</a></li>
+            </ul>
+
+            <!-- Botão de orçamento para desktop -->
+            <a href="#orcamento" class="hidden md:block btn-secondary">
+                Solicitar Orçamento
+            </a>
+            
+            <!-- Botão do menu mobile -->
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-white focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Menu mobile dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary-blue shadow-lg">
+            <ul class="flex flex-col space-y-2 p-4 font-medium">
+                <li><a href="#inicio" class="block py-2 px-4 hover:bg-secondary-blue rounded-md text-white">Início</a></li>
+                <li><a href="#servicos" class="block py-2 px-4 hover:bg-secondary-blue rounded-md text-white">Serviços</a></li>
+                <li><a href="#quem-somos" class="block py-2 px-4 hover:bg-secondary-blue rounded-md text-white">Quem Somos</a></li>
+                <li><a href="#galeria" class="block py-2 px-4 hover:bg-secondary-blue rounded-md text-white">Galeria</a></li>
+                <li><a href="#orcamento" class="block py-2 px-4 hover:bg-secondary-blue rounded-md text-white">Orçamento</a></li>
+                <li><a href="#contato" class="block py-2 px-4 hover:bg-secondary-blue rounded-md text-white">Contato</a></li>
+                <li><a href="#orcamento" class="btn-primary block mt-4 text-center">Solicitar Orçamento</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- Seção de Início (Hero) - Alterada -->
+        <section id="inicio" class="bg-white text-primary-blue text-center py-24 lg:py-36">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl lg:text-6xl font-bold leading-tight">Sua mudança com segurança e tranquilidade.</h1>
+                <p class="mt-4 text-lg lg:text-xl font-medium">Mais de 20 anos de experiência transformando desafios em soluções.</p>
+                <a href="#orcamento" class="btn-primary mt-8 inline-block">Solicite um Orçamento</a>
+            </div>
+        </section>
+
+        <!-- Seção de Serviços -->
+        <section id="servicos" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold text-slate-800">Nossos Serviços</h2>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Oferecemos soluções completas para garantir a segurança e a eficiência da sua mudança.</p>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Cartão de Serviço: Mudanças Residenciais -->
+                    <div class="bg-slate-50 p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-primary-blue text-4xl mb-4"><i class="fas fa-home"></i></div>
+                        <h3 class="text-xl font-semibold text-slate-800">Mudanças Residenciais</h3>
+                        <p class="mt-2 text-slate-600">Cuidamos de cada detalhe da sua mudança, de pequenos apartamentos a grandes casas.</p>
+                    </div>
+                    <!-- Cartão de Serviço: Mudanças Comerciais -->
+                    <div class="bg-slate-50 p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-primary-blue text-4xl mb-4"><i class="fas fa-building"></i></div>
+                        <h3 class="text-xl font-semibold text-slate-800">Mudanças Comerciais</h3>
+                        <p class="mt-2 text-slate-600">Planejamento e execução eficientes para minimizar o tempo de inatividade do seu negócio.</p>
+                    </div>
+                    <!-- Cartão de Serviço: Guarda-Móveis -->
+                    <div class="bg-slate-50 p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-primary-blue text-4xl mb-4"><i class="fas fa-box"></i></div>
+                        <h3 class="text-xl font-semibold text-slate-800">Guarda-Móveis</h3>
+                        <p class="mt-2 text-slate-600">Solução segura e flexível para armazenar seus pertences por tempo determinado.</p>
+                    </div>
+                    <!-- Cartão de Serviço: Montagem e Desmontagem -->
+                    <div class="bg-slate-50 p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-primary-blue text-4xl mb-4"><i class="fas fa-screwdriver-wrench"></i></div>
+                        <h3 class="text-xl font-semibold text-slate-800">Montagem e Desmontagem</h3>
+                        <p class="mt-2 text-slate-600">Equipe especializada para garantir que seus móveis sejam transportados e remontados com perfeição.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Quem Somos -->
+        <section id="quem-somos" class="py-16 md:py-24 bg-primary-blue text-white">
+            <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center gap-8">
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold">Quem Somos</h2>
+                    <p class="mt-4 text-lg leading-relaxed">A Azulão Transportes e Mudanças nasceu com o propósito de oferecer soluções completas e seguras em transporte de bens. Ao longo de mais de 20 anos de atuação, nos consolidamos como uma empresa de confiança, referência em mudanças residenciais e comerciais. Nossa experiência nos permite atender desde pequenas mudanças locais até grandes projetos interestaduais, sempre com o mesmo cuidado e dedicação. Contamos com uma equipe especializada em montagem e desmontagem de móveis, empacotamento, içamento e guarda-móveis, garantindo que cada item seja transportado com segurança. Mais do que transportar, nosso compromisso é proporcionar tranquilidade a cada cliente, oferecendo qualidade, transparência e respeito em todas as etapas do serviço.</p>
+                </div>
+                <div class="lg:w-1/2">
+                    <!-- Imagem para a seção Quem Somos -->
+                    <img src="https://placehold.co/600x400/d5f0ff/1f447d?text=Equipe+Profissional" alt="Equipe Azulão" class="rounded-xl shadow-lg">
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Galeria -->
+        <section id="galeria" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold text-slate-800">Galeria de Fotos</h2>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Confira um pouco do nosso trabalho e a dedicação da nossa equipe.</p>
+                <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Imagens placeholder para a galeria -->
+                    <img src="imagens/IMG-20250821-WA0008.jpg" alt="Caminhão organizado" class="rounded-lg shadow-md hover:scale-105 transition-transform duration-300">
+                    <img src="imagens/IMG-20250821-WA0009.jpg" alt="Embalagem de móveis" class="rounded-lg shadow-md hover:scale-105 transition-transform duration-300">
+                    <img src="imagens/IMG-20250821-WA0015.jpg" alt="Transporte Interestadual" class="rounded-lg shadow-md hover:scale-105 transition-transform duration-300">
+                    <img src="imagens/IMG-20250821-WA0011.jpg" alt="Mudança completa" class="rounded-lg shadow-md hover:scale-105 transition-transform duration-300">
+                    <img src="imagens/IMG-20250821-WA0013.jpg" alt="Içamento de móveis" class="rounded-lg shadow-md hover:scale-105 transition-transform duration-300">
+                    <img src="imagens/IMG-20250821-WA0005.jpg" alt="Equipe em ação" class="rounded-lg shadow-md hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Orçamento -->
+        <section id="orcamento" class="py-16 md:py-24 bg-slate-100">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-slate-800">Solicite um Orçamento</h2>
+                <p class="mt-4 text-center text-slate-600 max-w-2xl mx-auto">Preencha o formulário abaixo para receber um orçamento personalizado e sem compromisso.</p>
+                
+                <form id="orcamento-form" class="mt-12 bg-white p-8 md:p-12 rounded-xl shadow-2xl max-w-3xl mx-auto">
+                    <!-- Nome e Contato -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="nome" class="block text-sm font-medium text-slate-700">Seu Nome</label>
+                            <input type="text" id="nome" name="nome" class="form-input mt-1" required>
+                        </div>
+                        <div>
+                            <label for="whatsapp" class="block text-sm font-medium text-slate-700">WhatsApp</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" class="form-input mt-1" placeholder="(61) 99689-4667" required>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <label for="email" class="block text-sm font-medium text-slate-700">Seu E-mail</label>
+                        <input type="email" id="email" name="email" class="form-input mt-1" required>
+                    </div>
+
+                    <!-- Endereços -->
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="origem" class="block text-sm font-medium text-slate-700">Endereço de Origem (Cidade/Bairro)</label>
+                            <input type="text" id="origem" name="origem" class="form-input mt-1" required>
+                        </div>
+                        <div>
+                            <label for="destino" class="block text-sm font-medium text-slate-700">Endereço de Destino (Cidade/Bairro)</label>
+                            <input type="text" id="destino" name="destino" class="form-input mt-1" required>
+                        </div>
+                    </div>
+
+                    <!-- Perguntas específicas -->
+                    <div class="mt-8 space-y-8">
+                        <!-- Pergunta 1: Desmontagem -->
+                        <div>
+                            <p class="font-medium text-slate-700">Terá algum móvel que seja necessário a desmontagem para que saia da casa?</p>
+                            <div class="mt-2 flex space-x-6">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" class="form-radio text-primary-blue h-4 w-4" name="desmontagem" value="sim" required>
+                                    <span class="ml-2 text-slate-600">Sim</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" class="form-radio text-primary-blue h-4 w-4" name="desmontagem" value="nao">
+                                    <span class="ml-2 text-slate-600">Não</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Pergunta 2: Embalagem -->
+                        <div>
+                            <p class="font-medium text-slate-700">Os utensílios pequenos já estarão embalados? Ou teria interesse que nós os embalássemos?</p>
+                            <div class="mt-2 flex space-x-6">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" class="form-radio text-primary-blue h-4 w-4" name="embalagem" value="ja_embalado" required>
+                                    <span class="ml-2 text-slate-600">Já embalados</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" class="form-radio text-primary-blue h-4 w-4" name="embalagem" value="nos_embalamos">
+                                    <span class="ml-2 text-slate-600">Teríamos interesse que a Azulão embalasse</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Pergunta 3: Local de Saída -->
+                        <div>
+                            <p class="font-medium text-slate-700">Tanto no local de retirada e entrega seria prédio? Caso seja, teria elevador?</p>
+                            <div class="mt-4 space-y-4">
+                                <div>
+                                    <p class="font-semibold text-slate-700">Local de Saída:</p>
+                                    <div class="mt-2 space-x-4">
+                                        <label class="inline-flex items-center">
+                                            <input type="radio" class="form-radio text-primary-blue h-4 w-4" name="local_saida" value="predio_com_elevador" required>
+                                            <span class="ml-2 text-slate-600">Sim, prédio com elevador</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="radio" class="form-radio text-primary-blue h-4 w-4" name="local_saida" value="predio_sem_elevador">
+                                            <span class="ml-2 text-slate-600">Sim, prédio sem elevador</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="radio" class="form-radio text-primary-blue h-4 w-4" name="local_saida" value="nao_casa">
+                                            <span class="ml-2 text-slate-600">Não, casa</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-slate-700">Local de Entrega:</p>
+                                    <div class="mt-2 space-x-4">
+                                        <label class="inline-flex items-center">
+                                            <input type="radio" class="form-radio text-primary-blue h-4 w-4" name="local_entrega" value="predio_com_elevador" required>
+                                            <span class="ml-2 text-slate-600">Sim, prédio com elevador</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="radio" class="form-radio text-primary-blue h-4 w-4" name="local_entrega" value="predio_sem_elevador">
+                                            <span class="ml-2 text-slate-600">Sim, prédio sem elevador</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="radio" class="form-radio text-primary-blue h-4 w-4" name="local_entrega" value="nao_casa">
+                                            <span class="ml-2 text-slate-600">Não, casa</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Mensagem Adicional -->
+                    <div class="mt-6">
+                        <label for="mensagem" class="block text-sm font-medium text-slate-700">Observações (opcional)</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" class="form-input mt-1"></textarea>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button type="submit" class="btn-primary">
+                            Enviar Solicitação de Orçamento
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Modal de confirmação -->
+                <div id="confirmation-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <h3 class="text-2xl font-bold text-primary-blue">Orçamento Enviado!</h3>
+                        <p class="mt-4 text-slate-700">Agradecemos o seu contato. Entraremos em contato em breve para dar prosseguimento à sua solicitação.</p>
+                        <button id="close-modal" class="btn-primary mt-6">Fechar</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção de Contato -->
+        <section id="contato" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold text-slate-800">Fale Conosco</h2>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Estamos prontos para atender você. Entre em contato através dos nossos canais ou nos visite.</p>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Contato via WhatsApp -->
+                    <a href="https://wa.me/5561996894667" target="_blank" class="block bg-slate-50 p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-accent-green text-4xl mb-4"><i class="fab fa-whatsapp"></i></div>
+                        <h3 class="text-xl font-semibold text-slate-800">WhatsApp</h3>
+                        <p class="mt-2 text-slate-600">Clique para iniciar uma conversa</p>
+                        <p class="mt-1 font-bold text-slate-800">(61) 99689-4667</p>
+                    </a>
+                    
+                    <!-- Contato via Email -->
+                    <a href="mailto:azulaotrans@gmail.com" class="block bg-slate-50 p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-primary-blue text-4xl mb-4"><i class="fas fa-envelope"></i></div>
+                        <h3 class="text-xl font-semibold text-slate-800">E-mail</h3>
+                        <p class="mt-2 text-slate-600">Envie-nos um e-mail</p>
+                        <p class="mt-1 font-bold text-slate-800">azulaotrans@gmail.com</p>
+                    </a>
+
+                    <!-- Avaliação no Google -->
+                    <a href="#" target="_blank" class="block bg-slate-50 p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-secondary-blue text-4xl mb-4"><i class="fab fa-google"></i></div>
+                        <h3 class="text-xl font-semibold text-slate-800">Avalie-nos no Google</h3>
+                        <p class="mt-2 text-slate-600">Sua opinião é muito importante para nós!</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mapa (Onde nos Encontrar) -->
+            <div class="mt-12 container mx-auto px-4">
+                <h3 class="text-2xl font-bold text-center text-slate-800">Onde nos Encontrar</h3>
+                <div class="mt-6 rounded-xl overflow-hidden shadow-lg">
+                    <!-- Substitua o iframe abaixo pelo seu endereço no Google Maps -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3839.428585461327!2d-47.92557762627993!3d-15.794228968953936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a39796e95b057%3A0x6a2c2865463f2835!2sBrasilia%2C%20DF!5e0!3m2!1sen!2sbr!4v1691253240000!5m2!1sen!2sbr" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex flex-col items-center justify-center space-y-4">
+                <h3 class="text-2xl font-bold">Azulão Transportes e Mudanças</h3>
+                <p class="text-slate-400">CNPJ: 04.189.219/0001-31</p>
+                <div class="flex space-x-4">
+                    <a href="https://wa.me/5561996894667" target="_blank" class="text-slate-400 hover:text-accent-green transition-colors text-2xl"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" target="_blank" class="text-slate-400 hover:text-secondary-blue transition-colors text-2xl"><i class="fab fa-facebook"></i></a>
+                    <a href="#" target="_blank" class="text-slate-400 hover:text-pink-500 transition-colors text-2xl"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <p class="mt-8 text-sm text-slate-500">&copy; 2024 Azulão Transportes e Mudanças. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript para a funcionalidade do site -->
+    <script>
+        // Lógica para o menu mobile
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Oculta o menu mobile quando um link é clicado
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Lógica para o formulário de orçamento (simulação)
+        const form = document.getElementById('orcamento-form');
+        const modal = document.getElementById('confirmation-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        form.addEventListener('submit', function(event) {
+            // Previne o envio padrão do formulário
+            event.preventDefault();
+
+            // Simula o envio de dados e exibe o modal de confirmação
+            modal.classList.remove('hidden');
+            form.reset();
+        });
+
+        // Lógica para fechar o modal
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+
+        // Lógica para efeito de fade-in nas seções
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
